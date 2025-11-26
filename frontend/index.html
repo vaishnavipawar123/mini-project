@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>security_system GUI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>security_system GUI</h1>
+    <p class="muted">Upload a file, choose Encrypt (-e) or Decrypt (-d), provide Key1 and Key2, and run. The backend runs your compiled C program and returns the output file.</p>
+
+    <form id="form" onsubmit="return false;">
+      <div class="row">
+        <label>
+          Input file
+          <input id="fileInput" type="file" />
+        </label>
+
+        <label>
+          Mode
+          <select id="mode">
+            <option value="-e">Encrypt (-e)</option>
+            <option value="-d">Decrypt (-d)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Key 1
+          <input id="key1" placeholder="key1 (text allowed)" />
+        </label>
+
+        <label>
+          Key 2
+          <input id="key2" placeholder="key2 (text allowed)" />
+        </label>
+      </div>
+
+      <div class="row actions">
+        <input id="outName" placeholder="Output filename (optional)" />
+        <button id="runBtn" class="primary">Run</button>
+        <button id="clearBtn" type="button">Clear</button>
+      </div>
+
+      <div id="msg" class="msg"></div>
+    </form>
+
+    <section id="result" class="hidden">
+      <h2>Result</h2>
+      <p id="resultText"></p>
+      <a id="downloadLink" class="download" download style="display:none">Download output</a>
+    </section>
+
+    <footer class="footer">
+      Backend server expected at <code>http://localhost:3000/process</code>. Make sure the server is running.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
